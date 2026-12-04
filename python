@@ -1,0 +1,48 @@
+def main():
+    # Add your logic here
+    print("Hello from druvacshetty0120/programs!")
+
+if __name__ == "__main__":
+    main()
+  #include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    // Add your logic here
+    printf("Program initialized.\n");
+    return 0;
+}
+import base64
+import requests
+
+GITHUB_TOKEN = "your_personal_access_token"
+OWNER = "druvacshetty0120"
+REPO = "programs"
+FILE_PATH = "example.py"  # Target path in the repo
+COMMIT_MESSAGE = "Add example.py via GitHub API"
+
+code_content = """def greet():
+    print("Automated commit to programs repo!")
+
+if __name__ == "__main__":
+    greet()
+"""
+
+url = f"https://api.github.com/repos/{OWNER}/{REPO}/contents/{FILE_PATH}"
+headers = {
+    "Authorization": f"Bearer {GITHUB_TOKEN}",
+    "Accept": "application/vnd.github+json"
+}
+
+payload = {
+    "message": COMMIT_MESSAGE,
+    "content": base64.b64encode(code_content.encode("utf-8")).decode("utf-8"),
+    "branch": "main"
+}
+
+response = requests.put(url, json=payload, headers=headers)
+
+if response.status_code in (200, 201):
+    print("Success:", response.json()["content"]["html_url"])
+else:
+    print(f"Failed ({response.status_code}):", response.json())
